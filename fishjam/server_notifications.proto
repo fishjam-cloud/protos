@@ -242,9 +242,16 @@ message ServerMessage {
       STATUS_FAILED = 4;
     }
 
+    enum EndReason {
+      END_REASON_UNSPECIFIED = 0;
+      END_REASON_STOPPED = 1;
+      END_REASON_INTERRUPTED = 2;
+    }
+
     string recording_id = 1;
     Status status = 2;
     string metadata = 3; // JSON-encoded, as set on recording creation
+    EndReason end_reason = 4;
   }
 
   // Carries multiple notifications in a single wire frame.

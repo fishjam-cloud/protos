@@ -125,6 +125,7 @@
   
     - [ServerMessage.EventType](#fishjam-ServerMessage-EventType)
     - [ServerMessage.PeerType](#fishjam-ServerMessage-PeerType)
+    - [ServerMessage.RecordingStatusChanged.EndReason](#fishjam-ServerMessage-RecordingStatusChanged-EndReason)
     - [ServerMessage.RecordingStatusChanged.Status](#fishjam-ServerMessage-RecordingStatusChanged-Status)
     - [ServerMessage.VadNotification.Status](#fishjam-ServerMessage-VadNotification-Status)
   
@@ -1643,6 +1644,7 @@ Notification sent when peer updates its metadata
 | recording_id | [string](#string) |  |  |
 | status | [ServerMessage.RecordingStatusChanged.Status](#fishjam-ServerMessage-RecordingStatusChanged-Status) |  |  |
 | metadata | [string](#string) |  | JSON-encoded, as set on recording creation |
+| end_reason | [ServerMessage.RecordingStatusChanged.EndReason](#fishjam-ServerMessage-RecordingStatusChanged-EndReason) |  |  |
 
 
 
@@ -1953,6 +1955,19 @@ Defines message groups for which peer can subscribe
 | PEER_TYPE_WEBRTC | 1 |  |
 | PEER_TYPE_AGENT | 2 |  |
 | PEER_TYPE_VAPI | 3 |  |
+
+
+
+<a name="fishjam-ServerMessage-RecordingStatusChanged-EndReason"></a>
+
+### ServerMessage.RecordingStatusChanged.EndReason
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| END_REASON_UNSPECIFIED | 0 |  |
+| END_REASON_STOPPED | 1 |  |
+| END_REASON_INTERRUPTED | 2 |  |
 
 
 

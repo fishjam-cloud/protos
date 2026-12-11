@@ -56,6 +56,20 @@ defmodule Fishjam.ServerMessage.RecordingStatusChanged.Status do
   field :STATUS_FAILED, 4
 end
 
+defmodule Fishjam.ServerMessage.RecordingStatusChanged.EndReason do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "fishjam.ServerMessage.RecordingStatusChanged.EndReason",
+    protoc_gen_elixir_version: "0.17.0",
+    syntax: :proto3
+
+  field :END_REASON_UNSPECIFIED, 0
+  field :END_REASON_STOPPED, 1
+  field :END_REASON_INTERRUPTED, 2
+end
+
 defmodule Fishjam.ServerMessage.RoomCrashed do
   @moduledoc false
 
@@ -470,6 +484,11 @@ defmodule Fishjam.ServerMessage.RecordingStatusChanged do
   field :recording_id, 1, type: :string, json_name: "recordingId"
   field :status, 2, type: Fishjam.ServerMessage.RecordingStatusChanged.Status, enum: true
   field :metadata, 3, type: :string
+
+  field :end_reason, 4,
+    type: Fishjam.ServerMessage.RecordingStatusChanged.EndReason,
+    json_name: "endReason",
+    enum: true
 end
 
 defmodule Fishjam.ServerMessage.NotificationBatch do
