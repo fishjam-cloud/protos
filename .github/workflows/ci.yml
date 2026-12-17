@@ -68,7 +68,7 @@ jobs:
                 sudo apt install -y protobuf-compiler
                 PATH=~/.mix/escripts:$PATH
                 mix deps.get
-                mix escript.install hex protobuf --force
+                mix escript.install hex protobuf 0.17.0 --force
               working-directory: fishjam_protos
         
             - name: Run compile_proto.sh
